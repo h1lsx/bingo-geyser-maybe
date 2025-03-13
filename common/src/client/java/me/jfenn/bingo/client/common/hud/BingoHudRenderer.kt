@@ -129,8 +129,7 @@ internal class BingoHudRenderer(
         service.matrices.translate(x, y, z.toFloat())
         service.matrices.scale(cardScale, cardScale, 1f)
 
-        // Draw a translucent background behind all card items
-        context.fill(10, 20, 10 + 5*20, 20 + 5*20, colors.backgroundColor.asIntWithAlpha)
+        service.enableBlend()
 
         service.drawGuiTexture(
             texture = if (isGui) colors.cardTextureGui else colors.cardTexture,
