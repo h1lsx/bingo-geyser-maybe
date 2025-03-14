@@ -219,7 +219,8 @@ internal class BingoHudRenderer(
 
             cardTileRenderer.renderTile(service, tile, 1, 1)
 
-            if (tile.isAchieved && !isFlashing && mouseX == -1 && mouseY == -1) {
+            if (tile.isAchieved && !isFlashing && !isGui) {
+                context.draw()
                 context.fill(
                     RenderLayer.getGuiOverlay(),
                     0,
