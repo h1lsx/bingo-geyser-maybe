@@ -22,4 +22,7 @@ object BingoApi {
 
     @JvmStatic
     val config get() = current?.config
+
+    @JvmStatic
+    val extensionManager get() = current?.extensionManager
 }
