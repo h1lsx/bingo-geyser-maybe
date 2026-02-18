@@ -13,5 +13,4 @@ interface IBingoApi {
     val teams: IBingoTeams
     fun getPlayerStats(id: UUID): IBingoPlayerStats
     val config: IBingoConfig
-    val extensionManager: IExtensionManager
 }

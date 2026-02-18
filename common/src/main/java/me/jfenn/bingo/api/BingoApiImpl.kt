@@ -5,7 +5,6 @@ import me.jfenn.bingo.api.data.*
 import me.jfenn.bingo.api.event.GameEndedEvent
 import me.jfenn.bingo.api.event.GameStartedEvent
 import me.jfenn.bingo.api.event.TeamChangedEvent
-import me.jfenn.bingo.api.provider.IInventoryProvider
 import me.jfenn.bingo.common.event.ScopedEvents
 import me.jfenn.bingo.common.state.BingoState
 import me.jfenn.bingo.common.state.GameState
@@ -18,7 +17,7 @@ internal class BingoApiImpl(
     private val state: BingoState,
     private val statsService: StatsService,
     events: ScopedEvents,
-) : IBingoApi, IBingoTeams, IBingoConfig, IExtensionManager {
+) : IBingoApi, IBingoTeams, IBingoConfig {
     override val game: BingoGame
         get() = BingoGame(
             id = state.gameId,
@@ -45,8 +44,6 @@ internal class BingoApiImpl(
 
     override val config: IBingoConfig get() = this
 
-    override val extensionManager: IExtensionManager get() = this
-
     override fun iterator(): Iterator<IBingoTeam> {
         return state.getRegisteredTeams()
             .map { BingoTeamImpl(it) }
@@ -55,14 +52,6 @@ internal class BingoApiImpl(
 
     override val isLobbyMode: Boolean
         get() = state.isLobbyMode
-
-    val inventoryProviders = mutableListOf<IInventoryProvider>()
-    override fun registerInventoryProvider(provider: IInventoryProvider) {
-        inventoryProviders.add(provider)
-    }
-    override fun unregisterInventoryProvider(provider: IInventoryProvider) {
-        inventoryProviders.remove(provider)
-    }
 
     init {
         events.onEnter(GameState.PREGAME) {
