@@ -122,6 +122,7 @@ internal data class BingoTeam(
     fun getSimpleName() = name.copy()
 
     fun getSymbolText(textProvider: TextProvider): IText? {
+        return null;
         return playerMap.values.takeIf { it.size == 1 }
             ?.firstOrNull()
             ?.let { textProvider.player(it.uuid)?.formatted(ChatFormatting.WHITE)?.append(" ") }

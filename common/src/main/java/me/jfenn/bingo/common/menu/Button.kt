@@ -35,7 +35,8 @@ internal fun MenuComponent.registerButtonInteraction(
     onClick: (player: IPlayerHandle) -> Unit,
 ) {
     val actualPermissionGetter = permissionGetter ?: {
-        permissions.hasPermission(it, Permission.CONFIGURE_GAME)
+        true
+        // permissions.hasPermission(it, Permission.CONFIGURE_GAME)
     }
 
     val offset = -width / 2.0
